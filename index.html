@@ -1,0 +1,874 @@
+Informaticamoz site v2 · HTML
+Copiar
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Informática Moz — Tutoriais de tecnologia em português para Moçambique. Excel, Word, Redes, Sistemas Operativos e muito mais, completamente grátis.">
+<title>Informática Moz · Tecnologia para Todos 🇲🇿</title>
+ <link rel="icon" href="mussaju.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Clash+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050f1c;
+  --bg1:#081625;
+  --bg2:#0c1e33;
+  --bg3:#102540;
+  --green:#00e5a0;
+  --green-dim:#00c896;
+  --green-dark:#007a5c;
+  --blue:#1a6fff;
+  --blue-dim:#0f4fcc;
+  --red:#ff3c3c;
+  --white:#eef4ff;
+  --gray:#8ba5c0;
+  --gray2:#4a6070;
+  --border:rgba(0,229,160,0.12);
+  --border2:rgba(0,229,160,0.25);
+  --glow:rgba(0,229,160,0.06);
+  --ff:'Outfit',sans-serif;
+  --fm:'JetBrains Mono',monospace;
+  --fd:'Clash Display','Outfit',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--white);font-family:var(--ff);overflow-x:hidden;min-height:100vh}
+ 
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--green-dim);border-radius:2px}
+ 
+/* ─── NAV ─── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 5vw;
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(5,15,28,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:all 0.3s;
+}
+.nav.scrolled{background:rgba(5,15,28,0.98)}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-badge{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--green-dim),var(--blue-dim));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fm);font-size:12px;font-weight:700;color:#000;
+  letter-spacing:-0.5px;
+}
+.nav-name{font-family:var(--fd);font-size:17px;font-weight:700;color:var(--white);letter-spacing:-0.3px}
+.nav-name em{color:var(--green);font-style:normal}
+.nav-menu{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-menu a{
+  padding:8px 14px;border-radius:8px;
+  color:var(--gray);font-size:14px;font-weight:500;text-decoration:none;
+  transition:all 0.2s;
+}
+.nav-menu a:hover{color:var(--white);background:rgba(255,255,255,0.05)}
+.nav-yt{
+  display:flex;align-items:center;gap:8px;
+  background:var(--red);color:#fff;
+  padding:9px 18px;border-radius:8px;
+  font-size:13px;font-weight:700;text-decoration:none;
+  transition:all 0.2s;letter-spacing:0.3px;
+}
+.nav-yt:hover{background:#cc2020;transform:translateY(-1px)}
+.nav-yt svg{width:16px;height:16px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--gray);border-radius:2px;transition:all 0.3s}
+ 
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:40px;
+  padding:100px 5vw 60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 50%,rgba(0,200,150,0.07),transparent),
+    radial-gradient(ellipse 40% 40% at 20% 30%,rgba(26,111,255,0.06),transparent);
+  pointer-events:none;
+}
+ 
+/* grid lines */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,160,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,160,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+ 
+.hero-left{position:relative;z-index:2}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,229,160,0.08);
+  border:1px solid rgba(0,229,160,0.2);
+  border-radius:100px;padding:6px 14px;
+  font-family:var(--fm);font-size:11px;color:var(--green);
+  letter-spacing:1.5px;margin-bottom:24px;
+}
+.eyebrow-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:epulse 2s ease infinite}
+@keyframes epulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(0.6)}}
+ 
+.hero-h1{
+  font-family:var(--fd);
+  font-size:clamp(44px,6vw,80px);
+  font-weight:700;
+  line-height:1.05;
+  letter-spacing:-2px;
+  margin-bottom:10px;
+}
+.hero-h1 .accent{
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(28px,3.5vw,44px);
+  font-weight:300;color:var(--gray);
+  letter-spacing:-0.5px;margin-bottom:24px;
+  font-family:var(--fd);
+}
+.hero-p{
+  color:var(--gray);font-size:16px;line-height:1.8;
+  max-width:480px;margin-bottom:36px;
+}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
+.btn-main{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green);color:#000;
+  padding:13px 26px;border-radius:10px;
+  font-weight:700;font-size:14px;text-decoration:none;
+  transition:all 0.25s;letter-spacing:0.3px;
+  box-shadow:0 0 30px rgba(0,229,160,0.2);
+}
+.btn-main:hover{background:#00ffb3;transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,229,160,0.35)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--white);
+  padding:13px 26px;border-radius:10px;
+  font-weight:600;font-size:14px;text-decoration:none;
+  border:1px solid var(--border2);transition:all 0.25s;
+}
+.btn-ghost:hover{background:rgba(0,229,160,0.05);border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+ 
+.hero-nums{display:flex;gap:32px}
+.hnum{border-left:2px solid var(--green-dim);padding-left:16px}
+.hnum-val{font-family:var(--fd);font-size:30px;font-weight:700;color:var(--white);letter-spacing:-1px}
+.hnum-val span{color:var(--green)}
+.hnum-lbl{font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+ 
+/* Terminal */
+.hero-right{position:relative;z-index:2}
+.terminal-wrap{
+  background:var(--bg1);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(0,229,160,0.05);
+}
+.term-topbar{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg2);
+  padding:14px 18px;
+  border-bottom:1px solid var(--border);
+}
+.tdot{width:12px;height:12px;border-radius:50%}
+.tdot-r{background:#ff5f57}.tdot-y{background:#ffbd2e}.tdot-g{background:#28c941}
+.term-name{margin-left:8px;font-family:var(--fm);font-size:12px;color:var(--gray2)}
+.term-body{padding:24px;min-height:300px;font-family:var(--fm);font-size:13px;line-height:2}
+.tl{display:flex;gap:10px;flex-wrap:wrap}
+.tp{color:var(--green)}.tc{color:var(--white)}.to{color:var(--gray);padding-left:18px}
+.tok{color:#28c941}.terr{color:#ff5f57}
+.tcur{display:inline-block;width:8px;height:15px;background:var(--green);animation:cur 1s step-end infinite;vertical-align:middle}
+@keyframes cur{0%,100%{opacity:1}50%{opacity:0}}
+ 
+.term-tabs{
+  display:flex;border-bottom:1px solid var(--border);
+  padding:0 18px;background:var(--bg2);
+}
+.tab{
+  padding:10px 16px;font-family:var(--fm);font-size:11px;color:var(--gray2);
+  border-bottom:2px solid transparent;cursor:default;letter-spacing:0.5px;
+}
+.tab.active{color:var(--green);border-color:var(--green)}
+ 
+/* ─── SECTION BASE ─── */
+.sec{padding:90px 5vw;max-width:1280px;margin:0 auto}
+.sec-label{font-family:var(--fm);font-size:11px;color:var(--green);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.sec-h2{font-family:var(--fd);font-size:clamp(30px,4vw,50px);font-weight:700;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px}
+.sec-h2 em{color:var(--green);font-style:normal}
+.sec-p{color:var(--gray);font-size:16px;line-height:1.8;max-width:520px}
+.sec-hr{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:0}
+ 
+/* ─── MARQUEE ─── */
+.marquee-wrap{overflow:hidden;padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg1)}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 25s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0 28px;font-family:var(--fm);font-size:12px;
+  color:var(--gray);letter-spacing:1px;
+}
+.marquee-item .dot{width:4px;height:4px;background:var(--green);border-radius:50%}
+ 
+/* ─── CATEGORIES ─── */
+.cats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:52px;
+}
+.cat{
+  background:var(--bg1);border:1px solid var(--border);
+  border-radius:16px;padding:28px;
+  transition:all 0.3s;position:relative;overflow:hidden;cursor:default;
+}
+.cat::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,229,160,0.05),transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+}
+.cat:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.cat:hover::after{opacity:1}
+.cat-ico{
+  width:50px;height:50px;border-radius:14px;
+  background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:20px;
+}
+.cat-h{font-size:17px;font-weight:700;margin-bottom:8px;font-family:var(--fd)}
+.cat-p{color:var(--gray);font-size:13px;line-height:1.7}
+.cat-tag{
+  margin-top:18px;display:inline-block;
+  font-family:var(--fm);font-size:10px;color:var(--green-dim);
+  background:rgba(0,200,150,0.08);border-radius:100px;
+  padding:3px 10px;letter-spacing:1px;
+}
+ 
+/* ─── VIDEOS ─── */
+.vids-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.see-all{
+  font-size:13px;color:var(--green);text-decoration:none;font-weight:600;
+  display:flex;align-items:center;gap:6px;border-bottom:1px solid transparent;
+  transition:border-color 0.2s;
+}
+.see-all:hover{border-color:var(--green)}
+.vids-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vid{
+  background:var(--bg1);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;transition:all 0.3s;cursor:default;
+}
+.vid:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 16px 50px rgba(0,0,0,0.5)}
+.vid-thumb{
+  aspect-ratio:16/9;background:var(--bg2);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.vid-code{
+  position:absolute;inset:0;
+  font-family:var(--fm);font-size:10px;color:rgba(0,229,160,0.15);
+  line-height:1.8;padding:14px;overflow:hidden;
+}
+.vid-play{
+  width:50px;height:50px;border-radius:50%;
+  background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:2;
+  transition:transform 0.2s;
+  box-shadow:0 0 30px rgba(0,229,160,0.4);
+}
+.vid:hover .vid-play{transform:scale(1.1)}
+.play-tri{width:0;height:0;border-left:18px solid #000;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.vid-pill{
+  position:absolute;top:10px;left:10px;z-index:3;
+  font-family:var(--fm);font-size:9px;font-weight:700;
+  padding:4px 10px;border-radius:100px;letter-spacing:1px;text-transform:uppercase;
+}
+.pill-new{background:var(--green);color:#000}
+.pill-pop{background:var(--blue);color:#fff}
+.pill-hot{background:var(--red);color:#fff}
+.vid-info{padding:18px}
+.vid-cat{font-family:var(--fm);font-size:10px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.vid-title{font-size:15px;font-weight:600;line-height:1.45;margin-bottom:10px;font-family:var(--fd)}
+.vid-meta{display:flex;gap:14px;color:var(--gray);font-size:12px}
+ 
+/* ─── ABOUT ─── */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-feats{margin-top:40px;display:flex;flex-direction:column;gap:24px}
+.feat{display:flex;gap:16px;align-items:flex-start}
+.feat-ico{
+  width:40px;height:40px;flex-shrink:0;border-radius:10px;
+  background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.15);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.feat-h{font-size:15px;font-weight:700;margin-bottom:4px}
+.feat-p{color:var(--gray);font-size:13px;line-height:1.7}
+ 
+.code-panel{
+  background:var(--bg1);border:1px solid var(--border);
+  border-radius:20px;padding:0;overflow:hidden;
+}
+.cp-bar{display:flex;align-items:center;gap:7px;padding:14px 18px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.cp-body{padding:28px;font-family:var(--fm);font-size:13px;line-height:2.3}
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.num{color:#f78c6c}.var{color:#89ddff}.op{color:var(--gray)}
+.cp-line{display:block}
+ 
+/* ─── STATS STRIP ─── */
+.stats-strip{
+  background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:40px 5vw;
+}
+.stats-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:20px;text-align:center;
+}
+.stat-n{font-family:var(--fd);font-size:44px;font-weight:700;letter-spacing:-2px}
+.stat-n span{color:var(--green)}
+.stat-l{color:var(--gray);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-top:4px}
+ 
+/* ─── SUBSCRIBE ─── */
+.sub-section{
+  margin:0 5vw 80px;
+  background:var(--bg1);
+  border:1px solid var(--border);
+  border-radius:24px;padding:64px 48px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.sub-section::before{
+  content:'';position:absolute;
+  top:-80px;left:50%;transform:translateX(-50%);
+  width:600px;height:400px;
+  background:radial-gradient(ellipse,rgba(0,229,160,0.08),transparent 70%);
+  pointer-events:none;
+}
+.sub-section::after{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,229,160,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,160,0.02) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;
+}
+.sub-inner{position:relative;z-index:1}
+.sub-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,60,60,0.1);border:1px solid rgba(255,60,60,0.25);
+  border-radius:100px;padding:6px 16px;
+  font-family:var(--fm);font-size:11px;color:#ff7070;
+  letter-spacing:1px;margin-bottom:24px;
+}
+.sub-h2{font-family:var(--fd);font-size:clamp(28px,4vw,52px);font-weight:700;letter-spacing:-1.5px;margin-bottom:16px}
+.sub-h2 em{color:var(--green);font-style:normal}
+.sub-p{color:var(--gray);font-size:16px;line-height:1.8;max-width:480px;margin:0 auto 36px}
+.sub-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.btn-yt{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--red);color:#fff;
+  padding:14px 28px;border-radius:10px;
+  font-weight:700;font-size:15px;text-decoration:none;
+  transition:all 0.2s;letter-spacing:0.3px;
+}
+.btn-yt:hover{background:#cc2020;transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,60,60,0.3)}
+.btn-bell{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;color:var(--white);
+  padding:14px 28px;border-radius:10px;
+  font-weight:600;font-size:15px;text-decoration:none;
+  border:1px solid var(--border2);transition:all 0.2s;
+}
+.btn-bell:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+.bell-shake{display:inline-block;animation:bshake 2s ease-in-out infinite}
+@keyframes bshake{0%,100%,50%{transform:rotate(0)}10%{transform:rotate(-15deg)}20%{transform:rotate(13deg)}30%{transform:rotate(-10deg)}40%{transform:rotate(7deg)}}
+.sub-link{font-family:var(--fm);font-size:12px;color:var(--gray)}
+.sub-link a{color:var(--green);text-decoration:none}
+.sub-link a:hover{text-decoration:underline}
+ 
+/* ─── FOOTER ─── */
+footer{background:var(--bg1);border-top:1px solid var(--border);padding:48px 5vw 0}
+.foot-inner{max-width:1280px;margin:0 auto}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px}
+.foot-brand-name{font-family:var(--fd);font-size:22px;font-weight:700;margin-bottom:10px}
+.foot-brand-name em{color:var(--green);font-style:normal}
+.foot-brand-p{color:var(--gray);font-size:14px;line-height:1.7;margin-bottom:20px;max-width:280px}
+.foot-social{display:flex;gap:10px}
+.soc{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;transition:all 0.2s;
+  font-size:16px;
+}
+.soc:hover{border-color:var(--green);background:rgba(0,229,160,0.08);transform:translateY(-2px)}
+.foot-col h4{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray2);margin-bottom:18px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-col a{color:var(--gray);font-size:14px;text-decoration:none;transition:color 0.2s}
+.foot-col a:hover{color:var(--green)}
+.foot-bottom{
+  border-top:1px solid var(--border);
+  padding:20px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.foot-copy{font-family:var(--fm);font-size:11px;color:var(--gray2)}
+.moz-flag{display:flex;gap:0;border-radius:4px;overflow:hidden}
+.flag-stripe{width:20px;height:10px}
+ 
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}.reveal-d3{transition-delay:0.3s}
+ 
+/* ─── MOBILE ─── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:90px}
+  .hero-right{display:none}
+  .cats-grid{grid-template-columns:repeat(2,1fr)}
+  .vids-grid{grid-template-columns:1fr}
+  .about-wrap{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .sub-section{padding:40px 24px;margin:0 20px 60px}
+  .nav-menu{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:600px){
+  .cats-grid{grid-template-columns:1fr}
+  .hero-nums{gap:20px}
+  .foot-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-brand">
+    <div class="nav-badge">IM</div>
+    <span class="nav-name">Informática <em>Moz</em></span>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#categorias">Categorias</a></li>
+    <li><a href="#videos">Vídeos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank" class="nav-yt">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5a3 3 0 00-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zm-13.75 9.3V8.5l6.25 3.5-6.25 3.5z"/></svg>
+    Subscrever
+  </a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Canal Activo · Maputo, Moçambique 🇲🇿
+    </div>
+    <h1 class="hero-h1">
+      <span class="accent">Tecnologia</span><br>para todos<br>em Moçambique
+    </h1>
+    <p class="hero-sub">Aprende. Cresce. Conecta.</p>
+    <p class="hero-p">Tutoriais práticos de Excel, Word, Redes, Sistemas Operativos e muito mais — sempre em português, sempre grátis, sempre adaptados à nossa realidade.</p>
+    <div class="hero-btns">
+      <a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank" class="btn-main">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5a3 3 0 00-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zm-13.75 9.3V8.5l6.25 3.5-6.25 3.5z"/></svg>
+        Ver o Canal
+      </a>
+      <a href="#videos" class="btn-ghost">Explorar Tutoriais →</a>
+    </div>
+    <div class="hero-nums">
+      <div class="hnum">
+        <div class="hnum-val">10<span>K+</span></div>
+        <div class="hnum-lbl">Subscritores</div>
+      </div>
+      <div class="hnum">
+        <div class="hnum-val">50<span>+</span></div>
+        <div class="hnum-lbl">Tutoriais</div>
+      </div>
+      <div class="hnum">
+        <div class="hnum-val">100<span>%</span></div>
+        <div class="hnum-lbl">Gratuito</div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="hero-right">
+    <div class="terminal-wrap">
+      <div class="term-topbar">
+        <span class="tdot tdot-r"></span>
+        <span class="tdot tdot-y"></span>
+        <span class="tdot tdot-g"></span>
+        <span class="term-name">~ informatica-moz</span>
+      </div>
+      <div class="term-tabs">
+        <div class="tab active">terminal</div>
+        <div class="tab">sobre.py</div>
+        <div class="tab">tutoriais.js</div>
+      </div>
+      <div class="term-body">
+        <div class="tl"><span class="tp">❯</span><span class="tc">&nbsp;python informatica_moz.py</span></div>
+        <div class="to">Carregando módulos...</div>
+        <div class="to tok">✔ Excel &amp; Word carregados</div>
+        <div class="to tok">✔ Redes configuradas</div>
+        <div class="to tok">✔ Sistemas Operativos OK</div>
+        <div class="to tok">✔ Hardware &amp; Apps prontos</div>
+        <div class="to tok">✔ Internet &amp; Segurança OK</div>
+        <div class="to" style="color:var(--green);margin-top:6px">→ Bem-vindo ao Informática Moz! 🇲🇿</div>
+        <div class="to" style="color:var(--green)">→ Tecnologia para TODOS.</div>
+        <div class="tl" style="margin-top:10px"><span class="tp">❯</span><span class="tc">&nbsp;</span><span class="tcur"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="dot"></span>Microsoft Excel</span>
+    <span class="marquee-item"><span class="dot"></span>Microsoft Word</span>
+    <span class="marquee-item"><span class="dot"></span>Redes &amp; Internet</span>
+    <span class="marquee-item"><span class="dot"></span>Sistemas Operativos</span>
+    <span class="marquee-item"><span class="dot"></span>Hardware</span>
+    <span class="marquee-item"><span class="dot"></span>Segurança Informática</span>
+    <span class="marquee-item"><span class="dot"></span>Apps &amp; Software</span>
+    <span class="marquee-item"><span class="dot"></span>PowerPoint</span>
+    <span class="marquee-item"><span class="dot"></span>Programação</span>
+    <span class="marquee-item"><span class="dot"></span>Microsoft Excel</span>
+    <span class="marquee-item"><span class="dot"></span>Microsoft Word</span>
+    <span class="marquee-item"><span class="dot"></span>Redes &amp; Internet</span>
+    <span class="marquee-item"><span class="dot"></span>Sistemas Operativos</span>
+    <span class="marquee-item"><span class="dot"></span>Hardware</span>
+    <span class="marquee-item"><span class="dot"></span>Segurança Informática</span>
+    <span class="marquee-item"><span class="dot"></span>Apps &amp; Software</span>
+    <span class="marquee-item"><span class="dot"></span>PowerPoint</span>
+    <span class="marquee-item"><span class="dot"></span>Programação</span>
+  </div>
+</div>
+ 
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="reveal">
+      <div class="stat-n">10<span>K+</span></div>
+      <div class="stat-l">Subscritores</div>
+    </div>
+    <div class="reveal reveal-d1">
+      <div class="stat-n">50<span>+</span></div>
+      <div class="stat-l">Vídeos Publicados</div>
+    </div>
+    <div class="reveal reveal-d2">
+      <div class="stat-n">6<span>+</span></div>
+      <div class="stat-l">Categorias</div>
+    </div>
+    <div class="reveal reveal-d3">
+      <div class="stat-n">100<span>%</span></div>
+      <div class="stat-l">Conteúdo Grátis</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- CATEGORIES -->
+<section class="sec" id="categorias">
+  <div class="reveal">
+    <p class="sec-label">// o que aprendes</p>
+    <h2 class="sec-h2">Todas as <em>Categorias</em></h2>
+    <p class="sec-p">Do zero ao avançado — conteúdo pensado para a realidade moçambicana, com linguagem simples e exemplos práticos.</p>
+  </div>
+  <div class="cats-grid">
+    <div class="cat reveal reveal-d1">
+      <div class="cat-ico">📊</div>
+      <div class="cat-h">Microsoft Excel</div>
+      <div class="cat-p">Fórmulas, PROCV, tabelas dinâmicas, gráficos e automatização com macros para o trabalho do dia a dia.</div>
+      <span class="cat-tag">12 tutoriais</span>
+    </div>
+    <div class="cat reveal reveal-d2">
+      <div class="cat-ico">📝</div>
+      <div class="cat-h">Microsoft Word</div>
+      <div class="cat-p">Formatação profissional, índices automáticos, modelos de cartas e documentos prontos para qualquer situação.</div>
+      <span class="cat-tag">8 tutoriais</span>
+    </div>
+    <div class="cat reveal reveal-d3">
+      <div class="cat-ico">🌐</div>
+      <div class="cat-h">Redes &amp; Internet</div>
+      <div class="cat-p">Configuração de Wi-Fi, resolução de problemas de conexão, dicas de segurança online e uso eficiente da internet.</div>
+      <span class="cat-tag">10 tutoriais</span>
+    </div>
+    <div class="cat reveal reveal-d1">
+      <div class="cat-ico">💻</div>
+      <div class="cat-h">Sistemas Operativos</div>
+      <div class="cat-p">Windows, instalação de programas, manutenção do PC, resolução de erros e optimização do desempenho.</div>
+      <span class="cat-tag">9 tutoriais</span>
+    </div>
+    <div class="cat reveal reveal-d2">
+      <div class="cat-ico">📱</div>
+      <div class="cat-h">Apps &amp; Software</div>
+      <div class="cat-p">As melhores aplicações gratuitas para trabalho, estudo e entretenimento no telemóvel e no computador.</div>
+      <span class="cat-tag">7 tutoriais</span>
+    </div>
+    <div class="cat reveal reveal-d3">
+      <div class="cat-ico">🔧</div>
+      <div class="cat-h">Hardware &amp; Manutenção</div>
+      <div class="cat-p">Como limpar, montar, substituir peças e resolver problemas físicos do computador de forma económica.</div>
+      <span class="cat-tag">6 tutoriais</span>
+    </div>
+  </div>
+</section>
+ 
+<div class="sec-hr"></div>
+ 
+<!-- VIDEOS -->
+<section class="sec" id="videos">
+  <div class="vids-top reveal">
+    <div>
+      <p class="sec-label">// últimos vídeos</p>
+      <h2 class="sec-h2">Tutoriais <em>Recentes</em></h2>
+    </div>
+    <a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank" class="see-all">Ver todos os vídeos →</a>
+  </div>
+  <div class="vids-grid">
+    <div class="vid reveal reveal-d1">
+      <div class="vid-thumb">
+        <div class="vid-code">
+          =PROCV(A2,B:C,2,0)<br>
+          =SOMA(A1:A100)<br>
+          =SE(B2&gt;100,"OK","NOK")<br>
+          =CONT.SE(A:A,"Moz")<br>
+          =MÉDIA(C2:C50)
+        </div>
+        <span class="vid-pill pill-new">Novo</span>
+        <div class="vid-play"><div class="play-tri"></div></div>
+      </div>
+      <div class="vid-info">
+        <div class="vid-cat">Excel</div>
+        <div class="vid-title">Como usar PROCV no Excel — Tutorial Completo para Iniciantes</div>
+        <div class="vid-meta"><span>3.2K visualizações</span><span>·</span><span>há 2 dias</span></div>
+      </div>
+    </div>
+    <div class="vid reveal reveal-d2">
+      <div class="vid-thumb">
+        <div class="vid-code">
+          ipconfig /all<br>
+          ping 8.8.8.8 -t<br>
+          tracert google.com<br>
+          netstat -an<br>
+          nslookup moz.co.mz
+        </div>
+        <span class="vid-pill pill-pop">Popular</span>
+        <div class="vid-play"><div class="play-tri"></div></div>
+      </div>
+      <div class="vid-info">
+        <div class="vid-cat">Redes</div>
+        <div class="vid-title">Configurar Wi-Fi em Moçambique — Resolver Problemas de Conexão</div>
+        <div class="vid-meta"><span>5.1K visualizações</span><span>·</span><span>há 1 semana</span></div>
+      </div>
+    </div>
+    <div class="vid reveal reveal-d3">
+      <div class="vid-thumb">
+        <div class="vid-code">
+          def aprender():<br>
+          &nbsp;&nbsp;skills = []<br>
+          &nbsp;&nbsp;skills.append("Excel")<br>
+          &nbsp;&nbsp;skills.append("Word")<br>
+          &nbsp;&nbsp;return skills
+        </div>
+        <span class="vid-pill pill-hot">Top</span>
+        <div class="vid-play"><div class="play-tri"></div></div>
+      </div>
+      <div class="vid-info">
+        <div class="vid-cat">Sistemas</div>
+        <div class="vid-title">Windows 11 Grátis — Instalar e Activar Passo a Passo em 2025</div>
+        <div class="vid-meta"><span>8.7K visualizações</span><span>·</span><span>há 2 semanas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="sec-hr"></div>
+ 
+<!-- ABOUT -->
+<section class="sec" id="sobre">
+  <div class="about-wrap">
+    <div class="reveal">
+      <p class="sec-label">// sobre o canal</p>
+      <h2 class="sec-h2">Feito para <em>Moçambique</em></h2>
+      <p class="sec-p">O Informática Moz nasceu com uma missão simples: tornar a tecnologia acessível a todos os moçambicanos, independentemente do nível de conhecimento ou localização.</p>
+      <div class="about-feats">
+        <div class="feat">
+          <div class="feat-ico">🇲🇿</div>
+          <div>
+            <div class="feat-h">100% Moçambicano</div>
+            <div class="feat-p">Conteúdo criado em Moçambique, para moçambicanos, com exemplos do dia a dia local.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">🗣️</div>
+          <div>
+            <div class="feat-h">Sempre em Português</div>
+            <div class="feat-p">Explicações claras, simples e directas — sem termos técnicos desnecessários.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">🆓</div>
+          <div>
+            <div class="feat-h">Completamente Gratuito</div>
+            <div class="feat-p">Todo o conteúdo é e sempre será gratuito. O conhecimento não deve ter barreiras.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico">📅</div>
+          <div>
+            <div class="feat-h">Publicações Regulares</div>
+            <div class="feat-p">Novos vídeos publicados regularmente. Activa o sininho para não perderes nenhum.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="code-panel reveal reveal-d2">
+      <div class="cp-bar">
+        <span class="tdot tdot-r"></span><span class="tdot tdot-y"></span><span class="tdot tdot-g"></span>
+        <span style="margin-left:8px;font-family:var(--fm);font-size:12px;color:var(--gray2)">canal.py</span>
+      </div>
+      <div class="cp-body">
+        <span class="cp-line"><span class="cm"># ✨ Informática Moz</span></span>
+        <span class="cp-line"><span class="cm"># Canal do YouTube</span></span>
+        <span class="cp-line">&nbsp;</span>
+        <span class="cp-line"><span class="kw">class </span><span class="fn">InformaticaMoz</span><span class="op">:</span></span>
+        <span class="cp-line">&nbsp;&nbsp;<span class="var">missao</span> <span class="op">= </span><span class="str">"Tecnologia para todos"</span></span>
+        <span class="cp-line">&nbsp;&nbsp;<span class="var">pais</span> <span class="op">= </span><span class="str">"Moçambique 🇲🇿"</span></span>
+        <span class="cp-line">&nbsp;&nbsp;<span class="var">idioma</span> <span class="op">= </span><span class="str">"Português"</span></span>
+        <span class="cp-line">&nbsp;&nbsp;<span class="var">preco</span> <span class="op">= </span><span class="num">0.00</span><span class="op"> </span><span class="cm"># sempre grátis</span></span>
+        <span class="cp-line">&nbsp;</span>
+        <span class="cp-line">&nbsp;&nbsp;<span class="var">topicos</span> <span class="op">= [</span></span>
+        <span class="cp-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Excel"</span><span class="op">, </span><span class="str">"Word"</span><span class="op">, </span><span class="str">"Redes"</span><span class="op">,</span></span>
+        <span class="cp-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Sistemas"</span><span class="op">, </span><span class="str">"Hardware"</span><span class="op">,</span></span>
+        <span class="cp-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Apps"</span><span class="op">, </span><span class="str">"Segurança"</span></span>
+        <span class="cp-line">&nbsp;&nbsp;<span class="op">]</span></span>
+        <span class="cp-line">&nbsp;</span>
+        <span class="cp-line">&nbsp;&nbsp;<span class="kw">def </span><span class="fn">subscrever</span><span class="op">():</span></span>
+        <span class="cp-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return </span><span class="str">"🔔 Sininho activado!"</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="sec-hr"></div>
+ 
+<!-- SUBSCRIBE -->
+<div class="sub-section reveal" id="contacto">
+  <div class="sub-inner">
+    <div class="sub-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5a3 3 0 00-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zm-13.75 9.3V8.5l6.25 3.5-6.25 3.5z"/></svg>
+      Junta-te à comunidade
+    </div>
+    <h2 class="sub-h2">Não percas nenhum <em>tutorial</em></h2>
+    <p class="sub-p">Inscreve-te no canal, activa o sininho 🔔 e fica sempre a par de todos os novos vídeos. É grátis, é em português, é para ti.</p>
+    <div class="sub-btns">
+      <a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank" class="btn-yt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5a3 3 0 00-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zm-13.75 9.3V8.5l6.25 3.5-6.25 3.5z"/></svg>
+        INSCREVER AGORA
+      </a>
+      <a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank" class="btn-bell">
+        <span class="bell-shake">🔔</span>
+        ATIVAR SININHO
+      </a>
+    </div>
+    <p class="sub-link">
+      Link directo: <a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank">youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w</a>
+    </p>
+  </div>
+</div>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand-name">Informática <em>Moz</em></div>
+        <p class="foot-brand-p">O canal moçambicano de tecnologia que fala a tua língua. Tutoriais práticos e gratuitos para todos os níveis.</p>
+        <div class="foot-social">
+          <a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank" class="soc" title="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--gray)"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5a3 3 0 00-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zm-13.75 9.3V8.5l6.25 3.5-6.25 3.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Categorias</h4>
+        <ul>
+          <li><a href="#categorias">Microsoft Excel</a></li>
+          <li><a href="#categorias">Microsoft Word</a></li>
+          <li><a href="#categorias">Redes &amp; Internet</a></li>
+          <li><a href="#categorias">Sistemas Operativos</a></li>
+          <li><a href="#categorias">Hardware</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Canal</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank">Subscrever</a></li>
+          <li><a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank">Últimos Vídeos</a></li>
+          <li><a href="https://www.youtube.com/channel/UCc18BWmUiJR_ERrQfnqBP_w" target="_blank">Playlists</a></li>
+          <li><a href="#sobre">Sobre o Canal</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#">Colaborações</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2025 Informática Moz · Maputo, Moçambique · Todos os direitos reservados</span>
+      <div class="moz-flag">
+        <div class="flag-stripe" style="background:#009a44"></div>
+        <div class="flag-stripe" style="background:#000"></div>
+        <div class="flag-stripe" style="background:#fce100"></div>
+        <div class="flag-stripe" style="background:#d21034"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+ 
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+ 
+// Mobile menu
+function toggleMenu(){
+  const m=document.querySelector('.nav-menu');
+  m.style.display=m.style.display==='flex'?'none':'flex';
+  m.style.flexDirection='column';
+  m.style.position='absolute';
+  m.style.top='64px';m.style.left='0';m.style.right='0';
+  m.style.background='rgba(5,15,28,0.98)';
+  m.style.padding='16px';
+  m.style.borderBottom='1px solid rgba(0,229,160,0.12)';
+}
+</script>
+</body>
+</html>
